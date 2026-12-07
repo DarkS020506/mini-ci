@@ -1,4 +1,4 @@
-name : CI
+name: CI
 on: [push, pull_request]
 permissions:
   contents: read
@@ -18,6 +18,6 @@ jobs:
       - name: Installer les outils de sécurité
         run: pip install bandit pip-audit
       - name: SAST avec Bandit
-        runs: bandit -r . -x ./test_app.py
+        run: bandit -r . -x ./test_app.py
       - name: Audit des dépendances
-        runs: pip-audit -r requirements.txt
+        run: pip-audit -r requirements.txt
