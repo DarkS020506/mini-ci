@@ -1,0 +1,23 @@
+name : CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test-et-securite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      - name: Tests
+        run: pytest
+      - name: Installer les outils de sécurité
+        run: pip install bandit pip-audit
+      - name: SAST avec Bandit
+        runs: bandit -r . -x ./test_app.py
+      - name: Audit des dépendances
+        runs: pip-audit -r requirements.txt
